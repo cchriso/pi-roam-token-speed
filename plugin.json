@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "tokenmeter.roam",
+	"version": "0.1.0",
+	"title": "Token Speed for Pi Roam",
+	"description": "Shows the latest response speed and a weighted average in the Pi Roam composer footer.",
+	"requires": ["pi.sessions", "pi.transcript"]
+}
