@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-token-speed",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"type": "module",
 	"license": "MIT",
 	"engines": {
@@ -44,7 +44,8 @@
 		"web.tsx",
 		"speed.ts",
 		"messages.ts",
-		"CHANGELOG.md"
+		"CHANGELOG.md",
+		"THIRD_PARTY_NOTICES.md"
 	],
 	"publishConfig": {
 		"access": "public",

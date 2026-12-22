@@ -3,6 +3,7 @@
 !/.gitignore
 !/README.md
 !/LICENSE
+!/THIRD_PARTY_NOTICES.md
 !/CHANGELOG.md
 !/plugin.json
 !/package.json
