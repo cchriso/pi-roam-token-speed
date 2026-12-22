@@ -45,4 +45,7 @@ Use Node.js 26.15.1 or later. Run `npm test` for the calculation tests. For type
 
 ## Releasing
 
-Update `version` in both `package.json` and `plugin.json`, update the changelog and GitHub install example, and merge to `main`. Publish a **stable GitHub release** tagged `vX.Y.Z` at that commit. Pushing a tag alone does not publish. The `publish.yml` workflow checks the versions, calculation tests and package file list before publishing with npm trusted publishing (OIDC) and provenance. No npm token secret is needed.
+1. On a branch, update `version` in both `package.json` and `plugin.json`, the changelog and the GitHub install example. Open a PR and merge it into `main` after `verify` passes.
+2. Publish a **stable GitHub release** tagged `vX.Y.Z` at the merged commit. A tag push alone does not stage a release. Version tags cannot be moved or deleted under the repository rules.
+3. The `publish.yml` workflow checks versions, calculation tests and the npm file list. Its release job checks that the commit is on `main` and stages the package with OIDC and provenance. The npm trusted publisher must grant **stage publish only**, never direct publish. No npm token secret is needed.
+4. Review the staged version independently on npm. Check the source, version and package contents against the reviewed commit before approving with your npm account. The CLI equivalents are `npm stage list pi-roam-token-speed`, `npm stage view <stage-id>`, `npm stage download <stage-id>` and, only after review, `npm stage approve <stage-id>`. Reject unexpected uploads.
