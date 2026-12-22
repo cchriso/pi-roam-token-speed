@@ -12,27 +12,30 @@ Here the last request ran at 42.3 output tokens per second. The weighted average
 
 ## Install
 
-In Pi Roam, open **Plugins → Add plugin** and paste this source:
+### Pi Roam desktop (recommended: GitHub release)
 
-```text
-npm:pi-roam-token-speed
-```
+1. Open **Plugins → Add plugin**.
+2. Paste the following into **Source**:
 
-Or use the Pi Roam CLI:
+   ```text
+   git:github.com/cchriso/pi-roam-token-speed@v0.1.1
+   ```
 
-```sh
-pi-roam plugin install npm:pi-roam-token-speed
-```
+3. Click **Look up**, review the plugin, then click **Install**.
+4. Open a session and send a message. The speed appears below the composer once a response reports both output tokens and duration.
 
-If npm is unavailable in Pi Roam, use the GitHub release instead:
+**Seeing `npm isn't available to this Pi`?** Some desktop builds don't include npm in Pi Roam's runtime, even when npm works in your terminal. Replace the npm source in the same dialog with the GitHub source above and click **Look up** again. No separate build or API key is needed.
 
-```text
-git:github.com/cchriso/pi-roam-token-speed@v0.1.1
-```
+**Updating:** The GitHub source is pinned to a release. To upgrade, find the new tag on [Releases](https://github.com/cchriso/pi-roam-token-speed/releases), remove the old source in **Plugins**, then repeat the steps above with the new tag.
 
-Choose one source only. If Git installation is unavailable, download the source ZIP from [Releases](https://github.com/cchriso/pi-roam-token-speed/releases), extract it to a permanent folder on the Pi host, and add the absolute folder path instead. Keep the folder in place. No separate build or API key is needed.
+### Other installation options
 
-Open a session and send a message. The indicator appears below the composer once a response reports both output tokens and duration. To hide it, turn off **Token Speed** in Plugins. This is a Pi Roam plugin targeting the 1.10 public API, not a Pi coding-agent terminal extension.
+Choose **one** source only:
+
+- **npm:** If Pi Roam has access to npm, use `npm:pi-roam-token-speed` in **Add plugin**, or run `pi-roam plugin install npm:pi-roam-token-speed` with the Pi Roam CLI.
+- **Local folder:** If Git and npm are unavailable, download the source ZIP from [Releases](https://github.com/cchriso/pi-roam-token-speed/releases). Extract it to a permanent folder on the Pi host and enter the absolute path to the folder containing `plugin.json` in **Add plugin**. Keep the folder in place.
+
+This plugin targets the Pi Roam 1.10 public API, not the Pi coding-agent terminal. To hide the indicator, turn off **Token Speed for Pi Roam** in **Plugins**.
 
 ## Measurements and privacy
 
