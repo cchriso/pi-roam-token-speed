@@ -1,3 +1,10 @@
+## [0.1.1]
+
+### Added
+
+- MIT license and npm license metadata, Pi Roam scaffold notice and CLI extension credit.
+- Weekly npm downloads badge. No changes to the speed calculation or interface.
+
 ## [0.1.0]
 
 ### Added

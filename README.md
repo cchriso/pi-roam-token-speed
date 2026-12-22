@@ -27,7 +27,7 @@ pi-roam plugin install npm:pi-roam-token-speed
 If npm is unavailable in Pi Roam, use the GitHub release instead:
 
 ```text
-git:github.com/cchriso/pi-roam-token-speed@v0.1.0
+git:github.com/cchriso/pi-roam-token-speed@v0.1.1
 ```
 
 Choose one source only. If Git installation is unavailable, download the source ZIP from [Releases](https://github.com/cchriso/pi-roam-token-speed/releases), extract it to a permanent folder on the Pi host, and add the absolute folder path instead. Keep the folder in place. No separate build or API key is needed.
@@ -51,6 +51,12 @@ Use Node.js 26.15.1 or later. Run `npm test` for the calculation tests. For type
 2. Publish a **stable GitHub release** tagged `vX.Y.Z` at the merged commit. A tag push alone does not stage a release. Version tags cannot be moved or deleted under the repository rules.
 3. The `publish.yml` workflow checks versions, calculation tests and the npm file list. Its release job checks that the commit is on `main` and stages the package with OIDC and provenance. The npm trusted publisher must grant **stage publish only**, never direct publish. No npm token secret is needed.
 4. Review the staged version independently on npm. Check the source, version and package contents against the reviewed commit before approving with your npm account. The CLI equivalents are `npm stage list pi-roam-token-speed`, `npm stage view <stage-id>`, `npm stage download <stage-id>` and, only after review, `npm stage approve <stage-id>`. Reject unexpected uploads.
+
+## Acknowledgements
+
+Inspired by [pi-token-speed](https://github.com/gsanhueza/pi-token-speed) by Gabriel Sanhueza for the Pi Coding Agent. This independent Pi Roam plugin is not affiliated with or endorsed by Earendil Inc.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for the Pi Roam plugin scaffold license.
 
 ## License
 
