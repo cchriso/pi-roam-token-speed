@@ -1,4 +1,4 @@
-name: Test and publish to npm
+name: Test and stage npm releases
 on:
   push:
     branches: [main]
@@ -47,7 +47,7 @@ jobs:
           ].sort());
           JS
 
-  publish:
+  stage:
     needs: verify
     if: github.event_name == 'release' && !github.event.release.prerelease && github.repository == 'cchriso/pi-roam-token-speed'
     runs-on: ubuntu-latest
@@ -66,4 +66,4 @@ jobs:
           package-manager-cache: false
       - name: Require a release commit on main
         run: git merge-base --is-ancestor HEAD origin/main
-      - run: npm publish --ignore-scripts --provenance --access public --registry=https://registry.npmjs.org/
+      - run: npm stage publish . --ignore-scripts --provenance --access public --registry=https://registry.npmjs.org/
