@@ -2,6 +2,8 @@
 
 [![npm version](https://img.shields.io/npm/v/pi-roam-token-speed)](https://www.npmjs.com/package/pi-roam-token-speed) [![GitHub release](https://img.shields.io/github/v/release/cchriso/pi-roam-token-speed)](https://github.com/cchriso/pi-roam-token-speed/releases)
 
+[![Weekly downloads](https://img.shields.io/npm/dw/pi-roam-token-speed)](https://www.npmjs.com/package/pi-roam-token-speed) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 See the speed of the latest completed model request next to the model picker.
 
 **⚡ 42.3 tok/s · 38.1 avg · 7**
@@ -49,3 +51,7 @@ Use Node.js 26.15.1 or later. Run `npm test` for the calculation tests. For type
 2. Publish a **stable GitHub release** tagged `vX.Y.Z` at the merged commit. A tag push alone does not stage a release. Version tags cannot be moved or deleted under the repository rules.
 3. The `publish.yml` workflow checks versions, calculation tests and the npm file list. Its release job checks that the commit is on `main` and stages the package with OIDC and provenance. The npm trusted publisher must grant **stage publish only**, never direct publish. No npm token secret is needed.
 4. Review the staged version independently on npm. Check the source, version and package contents against the reviewed commit before approving with your npm account. The CLI equivalents are `npm stage list pi-roam-token-speed`, `npm stage view <stage-id>`, `npm stage download <stage-id>` and, only after review, `npm stage approve <stage-id>`. Reject unexpected uploads.
+
+## License
+
+[MIT](LICENSE). Free for personal and commercial use. Keep the copyright and license notice when distributing copies or substantial portions of the software.

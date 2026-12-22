@@ -42,7 +42,7 @@ jobs:
           node --input-type=commonjs <<'JS'
           const files = require(`${process.env.RUNNER_TEMP}/pack.json`)[0].files.map(f => f.path);
           require('node:assert/strict').deepEqual(files.sort(), [
-            'CHANGELOG.md', 'README.md', 'messages.ts', 'package.json',
+            'CHANGELOG.md', 'LICENSE', 'README.md', 'messages.ts', 'package.json',
             'plugin.json', 'plugin.ts', 'speed.ts', 'web.tsx'
           ].sort());
           JS
