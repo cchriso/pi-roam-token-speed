@@ -1,3 +1,9 @@
+## [0.1.2]
+
+### Documentation
+
+- Explain unpinned GitHub installs, update checks, manual installation and fixed release tags. No runtime changes.
+
 ## [0.1.1]
 
 ### Added

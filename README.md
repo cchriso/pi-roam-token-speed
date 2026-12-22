@@ -12,13 +12,13 @@ Here the last request ran at 42.3 output tokens per second. The weighted average
 
 ## Install
 
-### Pi Roam desktop (recommended: GitHub release)
+### Pi Roam desktop (GitHub)
 
 1. Open **Plugins → Add plugin**.
-2. Paste the following into **Source**:
+2. To follow the default branch (`main`), paste this into **Source**:
 
    ```text
-   git:github.com/cchriso/pi-roam-token-speed@v0.1.1
+   git:github.com/cchriso/pi-roam-token-speed
    ```
 
 3. Click **Look up**, review the plugin, then click **Install**.
@@ -26,7 +26,19 @@ Here the last request ran at 42.3 output tokens per second. The weighted average
 
 **Seeing `npm isn't available to this Pi`?** Some desktop builds don't include npm in Pi Roam's runtime, even when npm works in your terminal. Replace the npm source in the same dialog with the GitHub source above and click **Look up** again. No separate build or API key is needed.
 
-**Updating:** The GitHub source is pinned to a release. To upgrade, find the new tag on [Releases](https://github.com/cchriso/pi-roam-token-speed/releases), remove the old source in **Plugins**, then repeat the steps above with the new tag.
+### How GitHub updates work
+
+**Follow `main` for update notifications.** With the unpinned source above, Pi Roam tracks commits, not release tags. It can offer changes before a GitHub release or npm publication, even when the version number hasn't changed.
+
+In Pi Roam 1.10, automatic checks (when enabled) run at server startup and about a day after the last check. **Checks do not install updates.** To check immediately, open **Plugins → Check now**. Review the proposed commit for Token Speed and click **Update to …** to install it. No reinstall is needed.
+
+**Prefer a fixed release?** Use this source instead:
+
+```text
+git:github.com/cchriso/pi-roam-token-speed@v0.1.2
+```
+
+A pinned installation stays on that tag. To switch between pinned and unpinned sources or move to a [new tag](https://github.com/cchriso/pi-roam-token-speed/releases), remove the old source in **Plugins** and add the replacement.
 
 ### Other installation options
 
