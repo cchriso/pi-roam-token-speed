@@ -23,3 +23,7 @@ package-lock.json
 *.key
 *.log
 .DS_Store
+
+!/.github/
+!/.github/workflows/
+!/.github/workflows/publish.yml

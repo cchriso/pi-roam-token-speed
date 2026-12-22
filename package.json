@@ -20,5 +20,33 @@
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
 		"test": "node --test \"test/*.test.ts\""
 	},
-	"private": true
+	"description": "Pi Roam plugin showing tokens per second and weighted average response speed in the composer footer.",
+	"keywords": [
+		"pi-roam",
+		"pi-roam-plugin",
+		"tokens-per-second",
+		"token-speed",
+		"llm",
+		"inference"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/cchriso/pi-roam-token-speed.git"
+	},
+	"homepage": "https://github.com/cchriso/pi-roam-token-speed#readme",
+	"bugs": {
+		"url": "https://github.com/cchriso/pi-roam-token-speed/issues"
+	},
+	"files": [
+		"plugin.json",
+		"plugin.ts",
+		"web.tsx",
+		"speed.ts",
+		"messages.ts",
+		"CHANGELOG.md"
+	],
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	}
 }

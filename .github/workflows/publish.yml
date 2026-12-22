@@ -1,0 +1,69 @@
+name: Test and publish to npm
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: node --test test/*.test.ts
+      - name: Check package, plugin and release versions
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          node --input-type=commonjs <<'JS'
+          const assert = require('node:assert/strict');
+          const pkg = require('./package.json');
+          assert.equal(pkg.name, 'pi-roam-token-speed');
+          assert.equal(pkg.version, require('./plugin.json').version);
+          assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+          if (process.env.GITHUB_EVENT_NAME === 'release') {
+            assert.equal(process.env.RELEASE_TAG, `v${pkg.version}`);
+          }
+          JS
+      - name: Verify npm archive contents
+        run: |
+          npm pack --ignore-scripts --dry-run --json > "$RUNNER_TEMP/pack.json"
+          node --input-type=commonjs <<'JS'
+          const files = require(`${process.env.RUNNER_TEMP}/pack.json`)[0].files.map(f => f.path);
+          require('node:assert/strict').deepEqual(files.sort(), [
+            'CHANGELOG.md', 'README.md', 'messages.ts', 'package.json',
+            'plugin.json', 'plugin.ts', 'speed.ts', 'web.tsx'
+          ].sort());
+          JS
+
+  publish:
+    needs: verify
+    if: github.event_name == 'release' && !github.event.release.prerelease && github.repository == 'cchriso/pi-roam-token-speed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Require a release commit on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - run: npm publish --ignore-scripts --provenance --access public --registry=https://registry.npmjs.org/
